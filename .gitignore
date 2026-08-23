@@ -19,7 +19,10 @@ kalkra/macos/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
 
 # Derived store-submission bundle: regenerate with
 # store-launch-kit/scripts/build_bundle.py (duplicates store_screenshots/).
-kalkra/store_submission/
+# store_submission now lives in the private project_docs repo and is reached
+# through a symlink, like .project-docs. No trailing slash: a trailing slash
+# matches directories only and would let the symlink itself be committed.
+kalkra/store_submission
 
 # Release symbol maps (release-symbols/) are the DE-OBFUSCATION KEYS for shipped
 # builds. This repo is PUBLIC: publishing these fully reverses --obfuscate and

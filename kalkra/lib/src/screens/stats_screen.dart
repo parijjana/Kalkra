@@ -481,13 +481,16 @@ class _StatCard extends StatelessWidget {
               color: colorScheme.onSurface,
             ),
           ),
-          Text(
-            title,
-            style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 10,
-              color: colorScheme.onSurface.withValues(alpha: 0.4),
-              letterSpacing: 1,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              title,
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 10,
+                color: colorScheme.onSurface.withValues(alpha: 0.4),
+                letterSpacing: 1,
+              ),
             ),
           ),
         ],

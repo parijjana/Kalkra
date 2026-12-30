@@ -67,11 +67,6 @@ flutter:
         - asset: assets/fonts/DmSans/DMSans[opsz,wght].ttf
         - asset: assets/fonts/DmSans/DMSans-Italic[opsz,wght].ttf
           style: italic
-    - family: IBM Plex Sans
-      fonts:
-        - asset: assets/fonts/IbmPlexSans/IBMPlexSans[wdth,wght].ttf
-        - asset: assets/fonts/IbmPlexSans/IBMPlexSans-Italic[wdth,wght].ttf
-          style: italic
     - family: Nunito Sans
       fonts:
         - asset: assets/fonts/NunitoSans/NunitoSans[YTLC,opsz,wdth,wght].ttf

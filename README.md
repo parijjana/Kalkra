@@ -86,7 +86,7 @@ flutter build windows --release
 
 ## Repository Layout
 
-- `kalkra/` — main Flutter app: solo play, persistence, audio, themes, and UI. Fonts are bundled (Space Grotesk, Plus Jakarta Sans, DM Sans, IBM Plex Sans, Nunito Sans, Newsreader, Literata, Inter).
+- `kalkra/` — main Flutter app: solo play, persistence, audio, themes, and UI. Fonts are bundled (Space Grotesk, Plus Jakarta Sans, DM Sans, Nunito Sans, Newsreader, Literata, Inter).
 - `packages/game_engine/` — pure Dart gameplay logic: number and target generation, solver, validation, scoring, match/session/career helpers, achievements, and Elo.
 - `packages/transport_interface/` — shared event models. Compiled into the app via `NullTransport`; no network activity is generated.
 - `packages/themer_sdk/` — Flutter theming helper that parses `.themer` JSON into `ThemeData`.

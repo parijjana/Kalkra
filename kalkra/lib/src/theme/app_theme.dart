@@ -77,7 +77,8 @@ class AppTheme {
           onPrimary: Colors.black,
           isDark: true,
           headlineFont: _headlineFont('DM Sans'),
-          bodyFont: _bodyFont('IBM Plex Sans'),
+          bodyFont: _bodyFont('Inter'),
+          renderedBodyFamily: 'Inter',
           borderRadiusCard: 8,
           borderRadiusButton: 4,
         );
@@ -182,7 +183,8 @@ class AppTheme {
           onPrimary: Colors.white,
           isDark: true,
           headlineFont: _headlineFont('Space Grotesk'),
-          bodyFont: _bodyFont('IBM Plex Sans'),
+          bodyFont: _bodyFont('Inter'),
+          renderedBodyFamily: 'Inter',
           borderRadiusCard: 4,
           borderRadiusButton: 0,
         );
@@ -214,6 +216,9 @@ class AppTheme {
     required TextTheme Function([TextTheme? base]) bodyFont,
     required double borderRadiusCard,
     required double borderRadiusButton,
+    // [bodyFont] styles an empty TextTheme, so on its own it changes nothing
+    // on screen. Themes that set this render the family as their body font.
+    String? renderedBodyFamily,
   }) {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: primary,
@@ -236,8 +241,9 @@ class AppTheme {
       displayColor: onSurface,
     );
 
-    return ThemeData(
+    final theme = ThemeData(
       useMaterial3: true,
+      fontFamily: renderedBodyFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: background,
       textTheme: textTheme.copyWith(
@@ -317,6 +323,25 @@ class AppTheme {
           vertical: 20,
         ),
       ),
+    );
+
+    if (renderedBodyFamily == null) return theme;
+    return theme.copyWith(textTheme: _tabularBody(theme.textTheme));
+  }
+
+  // Equal-width digits for body text, so changing numbers do not shift.
+  static TextTheme _tabularBody(TextTheme t) {
+    TextStyle? tabular(TextStyle? style) =>
+        style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    return t.copyWith(
+      titleMedium: tabular(t.titleMedium),
+      titleSmall: tabular(t.titleSmall),
+      bodyLarge: tabular(t.bodyLarge),
+      bodyMedium: tabular(t.bodyMedium),
+      bodySmall: tabular(t.bodySmall),
+      labelLarge: tabular(t.labelLarge),
+      labelMedium: tabular(t.labelMedium),
+      labelSmall: tabular(t.labelSmall),
     );
   }
 }
